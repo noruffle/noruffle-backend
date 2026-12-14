@@ -1,2 +1,5 @@
 .env
 /target
+/frontend/target
+/frontend/public/pkg
+/data/

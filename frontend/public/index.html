@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f5f7fa" />
+    <meta
+      name="description"
+      content="noruffle — социальная сеть для спокойного общения. Читайте короткие истории, находите темы по душе и запишитесь в лист ожидания."
+    />
+    <title>noruffle.io — Меньше шума. Больше смысла.</title>
+    <link rel="icon" href="/assets/noruffle.svg" />
+    <link rel="preload" href="/assets/Manrope.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="#home" aria-label="noruffle.io"
+        ><img src="/assets/noruffle.svg" width="38" height="38" alt="" /><span>noruffle</span></a
+      >
+      <button class="section" data-action="sections">
+        <span>Главная</span><i data-icon="down"></i>
+      </button>
+      <button class="about" data-action="about">О проекте<i data-icon="external"></i></button>
+    </header>
+    <aside>
+      <nav aria-label="Разделы">
+        <a href="#home" aria-label="Главная" data-icon="home"></a>
+        <a href="#topics" aria-label="Темы" data-icon="tags"></a>
+        <a href="#ideas" aria-label="Идеи" data-icon="bulb"></a>
+        <a href="#saved" aria-label="Сохранённое" data-icon="save"></a>
+      </nav>
+      <button class="theme" data-action="theme" aria-label="Тёмная тема" data-icon="moon"></button>
+    </aside>
+    <main>
+      <section class="hero">
+        <div class="status"><span></span>Скоро на noruffle.io</div>
+        <h1>Меньше шума.<br />Больше смысла.</h1>
+        <button class="primary" data-action="join">В лист ожидания<i data-icon="arrow"></i></button>
+      </section>
+      <section id="intro" hidden></section>
+      <section class="card" aria-label="Публикации">
+        <div id="fallback"></div>
+        <iframe title="Лента noruffle" tabindex="-1" aria-hidden="true"></iframe>
+      </section>
+      <footer>
+        <span>© noruffle.io</span><button data-action="about">О проекте</button
+        ><button data-action="privacy">Конфиденциальность</button>
+      </footer>
+    </main>
+    <dialog aria-labelledby="heading"></dialog>
+    <div id="toast" role="status"></div>
+  </body>
+</html>
