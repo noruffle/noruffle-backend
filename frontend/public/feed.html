@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru">
+  <meta charset="utf-8" />
+  <title>noruffle · GPUI</title>
+  <style>
+    html,
+    body {
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+    }
+    canvas {
+      touch-action: pan-y pinch-zoom !important;
+    }
+  </style>
+  <body>
+    <script type="module">
+      // Let the document scroll normally over the embedded canvas.
+      addEventListener('wheel', (event) => event.stopImmediatePropagation(), {
+        capture: true,
+        passive: true,
+      })
+      const host = parent.noruffle
+      if (host) {
+        window.snapshot = host.snapshot
+        window.dispatch = (action, id) => queueMicrotask(() => host.act(action, id))
+        // Some browser zoom levels report a device-pixel box that disagrees
+        // with the display scale. Keep HTML in place if the canvas would be stretched.
+        window.measured = (height) =>
+          requestAnimationFrame(() => {
+            const canvas = document.querySelector('canvas')
+            if (!canvas) return
+            if (Math.abs(canvas.width - canvas.clientWidth * devicePixelRatio) > 2) {
+              host.suspend()
+              return
+            }
+            host.ready(height)
+          })
+        addEventListener('error', host.fallback)
+        addEventListener('unhandledrejection', host.fallback)
+        addEventListener('webglcontextlost', host.fallback, true)
+        try {
+          const wasm = await import('./pkg/noruffle_web.js')
+          await wasm.default()
+          window.update = wasm.refresh
+          let redraw
+          addEventListener('resize', () => {
+            clearTimeout(redraw)
+            redraw = setTimeout(wasm.refresh, 100)
+          })
+        } catch (error) {
+          host.fallback()
+          console.warn('Using HTML feed', error)
+        }
+      }
+    </script>
+  </body>
+</html>
